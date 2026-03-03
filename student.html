@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d47a1;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: black;
+        }
+
+        .container {
+            background: #eee;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            border: 1px solid gray;
+            padding: 8px;
+            text-align: center;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 5px;
+        }
+
+        .save-btn {
+            background: #2ecc71;
+            border: none;
+            padding: 8px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .output {
+            width: 800px;
+            margin: 40px auto;
+            background: #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>STUDENT FORM</h1>
+        <table>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" id="name"></td>
+            </tr>
+            <tr>
+                <td>Age</td>
+                <td><input type="number" id="age"></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="gender" value="Male" checked> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </td>
+            </tr>
+            <tr>
+                <td>Course</td>
+                <td>
+                    <select id="course">
+                        <option>JavaScript</option>
+                        <option>Python</option>
+                        <option>Java</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>E-mail</td>
+                <td><input type="email" id="email"></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button class="save-btn" onclick="saveStudent()">Save</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="output">
+        <table id="studentTable">
+            <tr>
+                <th>NAME</th>
+                <th>AGE</th>
+                <th>COURSE</th>
+                <th>GENDER</th>
+                <th>EMAIL</th>
+                <th>ACTION</th>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function saveStudent() {
+            var name = document.getElementById("name").value;
+            var age = document.getElementById("age").value;
+            var course = document.getElementById("course").value;
+            var email = document.getElementById("email").value;
+
+            var gender = document.querySelector('input[name="gender"]:checked').value;
+
+            var table = document.getElementById("studentTable");
+
+            var row = table.insertRow(-1);
+
+            row.insertCell(0).innerHTML = name;
+            row.insertCell(1).innerHTML = age;
+            row.insertCell(2).innerHTML = course;
+            row.insertCell(3).innerHTML = gender;
+            row.insertCell(4).innerHTML = email;
+
+            var actionCell = row.insertCell(5);
+            actionCell.innerHTML = "<button class='delete-btn' onclick='deleteRow(this)'>Delete</button>";
+
+            clearForm();
+        }
+
+        function deleteRow(button) {
+            var row = button.parentNode.parentNode;
+            row.remove();
+        }
+
+        function clearForm() {
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("email").value = "";
+        }
+    </script>
+
+</body>
+</html>
